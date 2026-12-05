@@ -35,6 +35,8 @@ const MESSAGES: Record<string, string> = {
   not_found: 'No se encontró el registro.',
   reason_required: 'Elige un motivo.',
   invalid_reason: 'Ese motivo no corresponde a la decisión elegida.',
+  invalid_scope: 'Elige qué quieres descargar.',
+  invalid_dates: 'El periodo no es válido.',
   invalid_qr: 'Este QR ya no es válido. Pide al encargado el QR vigente.',
   consent_required: 'Falta aceptar el aviso de privacidad.',
   too_many_attempts: 'Demasiados intentos seguidos. Espera unos minutos.',
@@ -48,5 +50,7 @@ export function friendlyError(e: unknown): string {
   if (/password/i.test(msg) && /(weak|should|least|characters|pwned|breach)/i.test(msg)) return 'La contraseña no cumple los requisitos de seguridad. Usa una más larga y variada.'
   if (/already registered|already been registered/i.test(msg)) return 'Ese correo ya tiene cuenta. Usa "Ya tengo cuenta".'
   if (/rate limit/i.test(msg)) return 'Demasiados intentos. Espera unos minutos.'
-  return 'Ocurrió un error. Intenta de nuevo.'
+  // Error no previsto: se muestra un código corto para poder diagnosticarlo (sin datos personales).
+  const code = (e as { code?: string })?.code
+  return `Ocurrió un error. Intenta de nuevo. (detalle: ${[code, msg].filter(Boolean).join(' · ').slice(0, 160)})`
 }

@@ -90,9 +90,12 @@ export default function Home() {
       <h1>Hola, {me.full_name}</h1>
       <p>{ROLE[me.role]} en <strong>{me.business_name}</strong></p>
       <div className="box"><p>Conexión con la base de datos correcta. Siguiente paso: empleados y asistencia.</p></div>
+      <p><Link to="/mis-registros">Mis registros →</Link></p>
+      {me.role === 'EMPLOYEE' && <p>Para registrar tu entrada o salida, escanea el QR de tu sucursal con la cámara de tu celular.</p>}
       {me.role !== 'EMPLOYEE' && <p><Link to="/sucursales">Sucursales y QR →</Link></p>}
       {me.role !== 'EMPLOYEE' && <p><Link to="/empleados">Empleados →</Link></p>}
       {me.role !== 'EMPLOYEE' && <p><Link to="/asistencias">Asistencias y revisión →</Link></p>}
+      {me.role !== 'EMPLOYEE' && <p><Link to="/reportes">Reportes en Excel →</Link></p>}
       {error && <p className="err">{error}</p>}
       {signOut}
     </main>

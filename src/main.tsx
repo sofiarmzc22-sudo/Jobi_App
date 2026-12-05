@@ -11,6 +11,8 @@ import BranchQr from './pages/BranchQr'
 import Attend from './pages/Attend'
 import Employees from './pages/Employees'
 import Review from './pages/Review'
+import Reports from './pages/Reports'
+import MyAttendance from './pages/MyAttendance'
 import './styles.css'
 
 function App() {
@@ -30,6 +32,8 @@ function App() {
       <Route path="/sucursales/:id/qr" element={<BranchQr />} />
       <Route path="/empleados" element={<Employees />} />
       <Route path="/asistencias" element={<Review />} />
+      <Route path="/mis-registros" element={<MyAttendance />} />
+      <Route path="/reportes" element={<Reports />} />
       <Route path="/a/:token" element={<Attend />} />
       <Route path="/" element={<Home />} />
       <Route path="*" element={<Navigate to="/" replace />} />

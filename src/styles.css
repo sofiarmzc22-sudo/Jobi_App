@@ -48,3 +48,6 @@ input[readonly] { font-size:.8rem; }
 .tabs { display:flex; gap:8px; margin:12px 0; }
 .tab { margin:0; background:var(--card); color:var(--fg); border:1px solid var(--line); }
 .tab.on { background:var(--brand); color:#fff; border-color:var(--brand); }
+.plain { list-style:none; padding:0; margin:8px 0 0; }
+.plain li { padding:8px 0; border-top:1px solid var(--line); }
+.sub { font-size:.85rem; color:var(--muted); margin-top:4px; }

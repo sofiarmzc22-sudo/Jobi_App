@@ -99,6 +99,18 @@ export default function Employees() {
     if (error) setError(friendlyError(error)); else await load()
   }
 
+  async function exportData(emp: Emp) {
+    setError('')
+    const { data, error } = await supabase.rpc('export_employee_data', { p_employee_id: emp.id })
+    if (error) { setError(friendlyError(error)); return }
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })
+    const a = document.createElement('a')
+    a.href = URL.createObjectURL(blob)
+    a.download = `datos-${emp.full_name.replace(/[^A-Za-z0-9]+/g, '-')}.json`
+    a.click()
+    URL.revokeObjectURL(a.href)
+  }
+
   async function copy(text: string) {
     try { await navigator.clipboard.writeText(text); setCopied(true) } catch { setCopied(false) }
   }
@@ -139,6 +151,7 @@ export default function Employees() {
               ))}
             </fieldset>
           )}
+          {isOwner && <button className="link" onClick={() => exportData(emp)}>Descargar todos sus datos (a petición suya)</button>}
           {isOwner && emp.role !== 'OWNER' && (
             <>
               {emp.status === 'invited' && <button className="secondary" onClick={() => makeLink(emp.id, emp.full_name)}>Generar enlace de invitación nuevo</button>}
