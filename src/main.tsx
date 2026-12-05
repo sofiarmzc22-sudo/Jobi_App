@@ -44,6 +44,15 @@ function App() {
   )
 }
 
+// Si se publicó una versión nueva mientras la página estaba abierta, los archivos viejos ya no existen: se recarga una vez.
+window.addEventListener('vite:preloadError', () => {
+  try {
+    if (sessionStorage.getItem('jovi_reloaded')) return
+    sessionStorage.setItem('jovi_reloaded', '1')
+  } catch { /* sin almacenamiento: no se recarga solo */ return }
+  window.location.reload()
+})
+
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <BrowserRouter>

@@ -5,13 +5,13 @@ import PasswordField from '../PasswordField'
 import { friendlyError, supabase } from '../supabase'
 
 export default function Login() {
-  const { session, loading } = useAuth()
+  const { session, loading, linkError } = useAuth()
   const loc = useLocation()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
-  const [info, setInfo] = useState(() => window.location.hash.includes('otp_expired') ? 'El enlace del correo venció o ya se usó. Pide uno nuevo con "Olvidé mi contraseña".' : '')
+  const [info, setInfo] = useState('')
 
   if (!loading && session) return <Navigate to={(loc.state as { from?: string } | null)?.from ?? '/'} replace />
 
@@ -43,6 +43,7 @@ export default function Login() {
         <input id="email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
         <PasswordField id="pw" label="Contraseña" value={password} onChange={setPassword} autoComplete="current-password" />
         {error && <p className="err" role="alert">{error}</p>}
+        {linkError && !info && <p className="err" role="alert">{linkError}</p>}
         {info && <p className="ok" role="status">{info}</p>}
         <button disabled={busy}>{busy ? 'Un momento…' : 'Entrar'}</button>
       </form>
