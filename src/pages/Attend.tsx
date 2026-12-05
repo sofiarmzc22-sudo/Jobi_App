@@ -8,6 +8,8 @@ type Result = {
   occurred_at: string; branch_name: string; was_duplicate: boolean
 }
 
+
+// Mensajes para la persona que registra (segunda persona)
 const REASONS: Record<string, string> = {
   branch_not_assigned: 'no estás asignado a esta sucursal',
   no_location: 'no se pudo obtener tu ubicación',

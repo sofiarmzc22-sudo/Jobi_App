@@ -29,7 +29,10 @@ export default function Invitation() {
     setBusy(true); setError(''); setInfo('')
     if (mode === 'signup' && !passwordIsStrong(password)) { setError('La contraseña aún no cumple todos los requisitos.'); setBusy(false); return }
     if (mode === 'signup') {
-      const { data, error } = await supabase.auth.signUp({ email: email.trim(), password })
+      const { data, error } = await supabase.auth.signUp({
+        email: email.trim(), password,
+        options: { emailRedirectTo: `${window.location.origin}/invitacion/${token}` },
+      })
       if (error) { setError(friendlyError(error)); setBusy(false); return }
       if (!data.session) {
         setInfo('Te enviamos un correo para confirmar tu cuenta. Confírmalo y vuelve a abrir este mismo enlace de invitación.')

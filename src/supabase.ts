@@ -7,7 +7,7 @@ export const configMissing = !url || !key || url.includes('TU-PROYECTO')
 
 // Solo se usa la clave pública (anon/publishable). NUNCA pongas aquí la service_role.
 export const supabase = createClient(url || 'http://localhost', key || 'missing', {
-  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false },
+  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
 })
 
 // Versiones de los documentos legales que se aceptan (deben coincidir con lo que muestres al usuario).
@@ -30,6 +30,9 @@ const MESSAGES: Record<string, string> = {
   qr_mode_static: 'Esta sucursal usa QR impreso.',
   qr_mode_unchanged: 'La sucursal ya usa ese modo de QR.',
   employee_not_invitable: 'Esta persona ya aceptó su invitación o no se le puede invitar.',
+  self_action_not_allowed: 'No puedes revisar tus propios registros; debe hacerlo otra persona.',
+  note_required: 'Escribe una nota para rechazar.',
+  not_found: 'No se encontró el registro.',
   invalid_qr: 'Este QR ya no es válido. Pide al encargado el QR vigente.',
   consent_required: 'Falta aceptar el aviso de privacidad.',
   too_many_attempts: 'Demasiados intentos seguidos. Espera unos minutos.',

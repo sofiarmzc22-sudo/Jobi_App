@@ -92,6 +92,7 @@ export default function Home() {
       <div className="box"><p>Conexión con la base de datos correcta. Siguiente paso: empleados y asistencia.</p></div>
       {me.role !== 'EMPLOYEE' && <p><Link to="/sucursales">Sucursales y QR →</Link></p>}
       {me.role !== 'EMPLOYEE' && <p><Link to="/empleados">Empleados →</Link></p>}
+      {me.role !== 'EMPLOYEE' && <p><Link to="/asistencias">Asistencias y revisión →</Link></p>}
       {error && <p className="err">{error}</p>}
       {signOut}
     </main>
