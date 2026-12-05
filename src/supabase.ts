@@ -33,6 +33,8 @@ const MESSAGES: Record<string, string> = {
   self_action_not_allowed: 'No puedes revisar tus propios registros; debe hacerlo otra persona.',
   note_required: 'Escribe una nota para rechazar.',
   not_found: 'No se encontró el registro.',
+  reason_required: 'Elige un motivo.',
+  invalid_reason: 'Ese motivo no corresponde a la decisión elegida.',
   invalid_qr: 'Este QR ya no es válido. Pide al encargado el QR vigente.',
   consent_required: 'Falta aceptar el aviso de privacidad.',
   too_many_attempts: 'Demasiados intentos seguidos. Espera unos minutos.',

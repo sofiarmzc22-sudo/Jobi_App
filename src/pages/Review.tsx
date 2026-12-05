@@ -2,26 +2,33 @@ import { useCallback, useEffect, useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import { useAuth } from '../auth'
 import { useMe } from '../me'
-import { fmtTime, REASONS, STATUS_LABEL } from '../labels'
+import { APPROVE_REASONS, fmtTime, REASON_LABEL, REASONS, STATUS_LABEL, VOID_REASONS } from '../labels'
 import { friendlyError, supabase } from '../supabase'
 
 type Ev = {
   id: string; employee_id: string; branch_id: string; event_type: 'in' | 'out'; source: 'qr_geo' | 'manual'
   occurred_at: string; outcome: string; reason_codes: string[]; distance_m: number | null; accuracy_m: number | null
   latitude: number | null; longitude: number | null; effective_status: string; review_decision: string | null
-  review_note: string | null; note: string | null
+  review_note: string | null; review_reason_code: string | null; note: string | null
 }
 
 function ReviewCard(props: { ev: Ev; who: string; branch: string; onDone: () => void }) {
   const { ev } = props
   const [note, setNote] = useState('')
+  const [reason, setReason] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
 
+  const canApprove = APPROVE_REASONS.some(([c]) => c === reason)
+  const canVoid = VOID_REASONS.some(([c]) => c === reason)
+
   async function decide(decision: 'approved' | 'voided') {
-    if (decision === 'voided' && note.trim().length < 3) { setError('Para rechazar escribe el motivo (mínimo 3 letras).'); return }
+    if (!reason) { setError('Elige un motivo de la lista.'); return }
+    if (reason === 'other' && note.trim().length < 3) { setError('Con "Otro" escribe una nota (mínimo 3 letras).'); return }
     setBusy(true); setError('')
-    const { error } = await supabase.rpc('review_attendance', { p_event_id: ev.id, p_decision: decision, p_note: note.trim() || null })
+    const { error } = await supabase.rpc('review_attendance', {
+      p_event_id: ev.id, p_decision: decision, p_reason_code: reason, p_note: note.trim() || null,
+    })
     setBusy(false)
     if (error) { setError(friendlyError(error)); return }
     props.onDone()
@@ -37,14 +44,21 @@ function ReviewCard(props: { ev: Ev; who: string; branch: string; onDone: () => 
       {ev.note && <p>Nota: {ev.note}</p>}
       {ev.effective_status === 'pending_review' ? (
         <>
-          <label htmlFor={`n-${ev.id}`}>Nota (obligatoria para rechazar)</label>
+          <label htmlFor={`r-${ev.id}`}>Motivo</label>
+          <select id={`r-${ev.id}`} value={reason} onChange={(e) => { setReason(e.target.value); setError('') }}>
+            <option value="">Elige un motivo…</option>
+            <optgroup label="Para aprobar">{APPROVE_REASONS.map(([c, l]) => <option key={`a-${c}`} value={c}>{l}</option>)}</optgroup>
+            <optgroup label="Para rechazar">{VOID_REASONS.map(([c, l]) => <option key={`v-${c}`} value={c}>{l}</option>)}</optgroup>
+          </select>
+          <label htmlFor={`n-${ev.id}`}>Nota {reason === 'other' ? '(obligatoria)' : '(opcional)'}</label>
           <input id={`n-${ev.id}`} type="text" maxLength={500} value={note} onChange={(e) => setNote(e.target.value)} />
           {error && <p className="err" role="alert">{error}</p>}
-          <button disabled={busy} onClick={() => decide('approved')}>Aprobar</button>
-          <button className="secondary" disabled={busy} onClick={() => decide('voided')}>Rechazar</button>
+          <button disabled={busy || !canApprove} onClick={() => decide('approved')}>Aprobar</button>
+          <button className="secondary" disabled={busy || !canVoid} onClick={() => decide('voided')}>Rechazar</button>
+          {reason && <p>{canApprove && canVoid ? 'Este motivo sirve para aprobar o rechazar.' : canApprove ? 'Este motivo solo se usa para aprobar.' : 'Este motivo solo se usa para rechazar.'}</p>}
         </>
       ) : (
-        <p><span className="badge">{STATUS_LABEL[ev.effective_status] ?? ev.effective_status}</span>{ev.review_note ? ` · ${ev.review_note}` : ''}</p>
+        <p><span className="badge">{STATUS_LABEL[ev.effective_status] ?? ev.effective_status}</span>{ev.review_reason_code ? ` · ${REASON_LABEL[ev.review_reason_code] ?? ev.review_reason_code}` : ''}{ev.review_note ? ` · ${ev.review_note}` : ''}</p>
       )}
     </div>
   )
@@ -66,7 +80,7 @@ export default function Review() {
     setError('')
     const since = new Date(Date.now() - 30 * 86400000).toISOString()
     let q = supabase.from('attendance_effective')
-      .select('id,employee_id,branch_id,event_type,source,occurred_at,outcome,reason_codes,distance_m,accuracy_m,latitude,longitude,effective_status,review_decision,review_note,note')
+      .select('id,employee_id,branch_id,event_type,source,occurred_at,outcome,reason_codes,distance_m,accuracy_m,latitude,longitude,effective_status,review_decision,review_note,review_reason_code,note')
       .eq('business_id', me.business_id).gte('occurred_at', since).order('occurred_at', { ascending: false }).limit(300)
     if (tab === 'pending') q = q.eq('effective_status', 'pending_review')
     if (branchFilter) q = q.eq('branch_id', branchFilter)

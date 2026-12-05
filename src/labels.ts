@@ -14,3 +14,20 @@ export const STATUS_LABEL: Record<string, string> = {
 
 export const fmtTime = (iso: string) =>
   new Date(iso).toLocaleString('es-MX', { timeZone: 'America/Mexico_City', dateStyle: 'short', timeStyle: 'short' })
+
+// Motivos al revisar (deben coincidir con la migración 08)
+export const APPROVE_REASONS: [string, string][] = [
+  ['phone_location_error', 'Error de ubicación del teléfono'],
+  ['app_error', 'Error de la app'],
+  ['temp_branch_change', 'Cambio temporal de sucursal'],
+  ['verified_in_person', 'Verificado en persona'],
+  ['other', 'Otro (escribir nota)'],
+]
+export const VOID_REASONS: [string, string][] = [
+  ['person_error', 'Error de la persona'],
+  ['duplicate', 'Registro duplicado'],
+  ['not_present', 'No estaba en el local'],
+  ['app_error', 'Error de la app'],
+  ['other', 'Otro (escribir nota)'],
+]
+export const REASON_LABEL: Record<string, string> = Object.fromEntries([...APPROVE_REASONS, ...VOID_REASONS])
