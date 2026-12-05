@@ -29,6 +29,7 @@ const MESSAGES: Record<string, string> = {
   qr_mode_dynamic: 'Esta sucursal usa el QR que cambia solo.',
   qr_mode_static: 'Esta sucursal usa QR impreso.',
   qr_mode_unchanged: 'La sucursal ya usa ese modo de QR.',
+  employee_not_invitable: 'Esta persona ya aceptó su invitación o no se le puede invitar.',
   invalid_qr: 'Este QR ya no es válido. Pide al encargado el QR vigente.',
   consent_required: 'Falta aceptar el aviso de privacidad.',
   too_many_attempts: 'Demasiados intentos seguidos. Espera unos minutos.',

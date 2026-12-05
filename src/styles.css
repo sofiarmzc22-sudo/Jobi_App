@@ -41,3 +41,7 @@ h2 { font-size: 1.15rem; margin: 24px 0 0; }
 .rules { list-style:none; padding:0; margin:10px 0 0; font-size:.9rem; color:var(--muted); }
 .rules li { padding:2px 0; }
 .rules li.met { color:var(--brand); }
+.brs { border:1px solid var(--line); border-radius:10px; margin:12px 0 0; padding:6px 12px 10px; }
+.brs legend { font-size:.85rem; color:var(--muted); padding:0 6px; }
+.btnlink { display:block; text-align:center; margin-top:10px; padding:14px; border-radius:10px; border:1px solid var(--line); text-decoration:none; font-weight:600; }
+input[readonly] { font-size:.8rem; }
