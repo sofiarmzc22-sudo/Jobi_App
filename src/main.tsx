@@ -1,9 +1,10 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
-import { AuthProvider } from './auth'
+import { AuthProvider, useAuth } from './auth'
 import { configMissing } from './supabase'
 import Login from './pages/Login'
+import ResetPassword from './pages/ResetPassword'
 import Invitation from './pages/Invitation'
 import Home from './pages/Home'
 import Branches from './pages/Branches'
@@ -16,6 +17,7 @@ import MyAttendance from './pages/MyAttendance'
 import './styles.css'
 
 function App() {
+  const { recovery } = useAuth()
   if (configMissing) {
     return (
       <main className="card">
@@ -24,6 +26,7 @@ function App() {
       </main>
     )
   }
+  if (recovery) return <ResetPassword />
   return (
     <Routes>
       <Route path="/login" element={<Login />} />

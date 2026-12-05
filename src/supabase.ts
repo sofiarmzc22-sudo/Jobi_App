@@ -49,6 +49,7 @@ export function friendlyError(e: unknown): string {
   if (/Email not confirmed/i.test(msg)) return 'Falta confirmar tu correo. Revisa tu bandeja.'
   if (/password/i.test(msg) && /(weak|should|least|characters|pwned|breach)/i.test(msg)) return 'La contraseña no cumple los requisitos de seguridad. Usa una más larga y variada.'
   if (/already registered|already been registered/i.test(msg)) return 'Ese correo ya tiene cuenta. Usa "Ya tengo cuenta".'
+  if (/different from the old password|same_password/i.test(msg)) return 'La contraseña nueva debe ser distinta a la anterior.'
   if (/rate limit/i.test(msg)) return 'Demasiados intentos. Espera unos minutos.'
   // Error no previsto: se muestra un código corto para poder diagnosticarlo (sin datos personales).
   const code = (e as { code?: string })?.code
